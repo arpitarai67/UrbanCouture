@@ -1,10 +1,22 @@
-const express = require('express');
-const app = express();
+import "dotenv/config";
+import app from "./app.js"
+import pool from "./src/config/db.js";
 
-app.get('/', (req, res)=>{
-  res.send("hello")
-})
+const PORT = process.env.PORT || 5000;
 
-app.listen(5000,()=>{
-  console.log("server is running at port 5000")
-})
+async function startServer() {
+  try {
+    await pool.query("SELECT NOW()");
+
+    console.log("PostgreSQL connected successfully");
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Database connection failed:", error.message);
+    process.exit(1);
+  }
+}
+
+startServer();

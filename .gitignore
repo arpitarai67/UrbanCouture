@@ -1,2 +1,23 @@
+# Dependencies
 node_modules/
+
+# Environment / secrets
 .env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+.vercel/
+
+# Large local assets (uploaded to Cloudinary instead)
+seed-images/
+
+# Logs and OS / editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
